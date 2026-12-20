@@ -1,16 +1,18 @@
-%% SmartDrive - PMSM Parameters
+%% FOC Controller Parameters
 
-motor.Rs = 0.5;
-motor.Ld = 1.5e-3;
-motor.Lq = 1.5e-3;
-motor.psi = 0.018;
+foc.fsw = 20e3;
+foc.Ts = 1/foc.fsw;
 
-motor.J = 1e-4;
-motor.B = 1e-4;
-motor.p = 4;
+foc.fc_current = 500;
+foc.wc_current = 2*pi*foc.fc_current;
 
-motor.Vdc = 24;
+foc.Kpd = motor.Ld*foc.wc_current;
+foc.Kid = motor.Rs*foc.wc_current;
 
-motor.Kt = 1.5 * motor.p * motor.psi;
+foc.Kpq = motor.Lq*foc.wc_current;
+foc.Kiq = motor.Rs*foc.wc_current;
 
-disp('PMSM parameters loaded successfully');
+foc.Vmax = motor.Vdc/2;
+
+foc.Id_ref = 0;
+foc.Iq_ref = 1;
