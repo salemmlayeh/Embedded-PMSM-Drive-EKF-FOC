@@ -15,3 +15,7 @@ sccprj/
 .DS_Store
 Thumbs.db
 desktop.ini
+**/Debug/
+**/Release/
+**/.metadata/
+*.launch
