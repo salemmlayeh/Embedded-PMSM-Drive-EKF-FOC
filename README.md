@@ -125,3 +125,65 @@ Salem Amine Mlayeh
 ## License
 
 This project is licensed under the MIT License.
+## Embedded STM32 Firmware Implementation
+
+The PMSM control architecture has been implemented in embedded C using STM32CubeMX and STM32CubeIDE, targeting the STM32G431RBT6 microcontroller.
+
+### Peripheral Configuration
+
+| Parameter | Configuration |
+|---|---|
+| Microcontroller | STM32G431RB |
+| System clock | 170 MHz |
+| PWM frequency | 20 kHz |
+| PWM mode | Center-aligned complementary PWM |
+| Dead time | Approximately 2 µs |
+| ADC resolution | 12-bit |
+| Current acquisition | Three-phase ADC with circular DMA |
+| Current control frequency | 20 kHz |
+| Speed control frequency | 1 kHz |
+| UART baud rate | 115200 bps |
+
+### Implemented Firmware Features
+
+- Clarke and Park transformations
+- Inverse Park and Clarke transformations
+- Field-Oriented Control (FOC)
+- PI current and speed controllers
+- Extended Kalman Filter (EKF)
+- Sensorless speed and rotor position estimation
+- Sinusoidal PWM generation
+- Current sensor fault detection
+- Overcurrent detection and latched software protection
+- UART diagnostic telemetry
+- DWT execution-time measurement
+- Control-loop timing-overrun detection
+- GCC compiler optimization (-O2)
+
+### STM32 Pinout Configuration
+
+![STM32 Pinout](doc/images/27_stm32_pinout.png)
+
+### Firmware Compilation
+
+![STM32 Firmware Build](doc/images/28_stm32_firmware_build_success.png)
+
+The firmware was successfully compiled using STM32CubeIDE with **0 errors and 0 warnings**.
+
+### Project Status
+
+- [x] PMSM mathematical modeling
+- [x] Three-phase inverter simulation
+- [x] Field-Oriented Control simulation
+- [x] EKF sensorless control simulation
+- [x] Fault detection and protection simulation
+- [x] STM32 peripheral configuration
+- [x] Preliminary embedded firmware implementation
+- [x] Successful firmware compilation
+- [ ] Real-time execution validation on STM32
+- [ ] Hardware protection validation
+- [ ] Sensorless startup implementation
+- [ ] PCB design and development
+- [ ] Experimental motor testing
+
+**Note:** The firmware is currently a preliminary embedded implementation. Physical PWM outputs remain disabled until hardware protection, sensor calibration and real-time performance have been validated.
