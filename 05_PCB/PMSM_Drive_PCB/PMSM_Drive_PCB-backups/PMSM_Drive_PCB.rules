@@ -1,0 +1,123 @@
+
+(rules PCB PMSM_Drive_PCB.dsn
+  (snapAngle 
+    fortyfive_degree
+  )
+  (rule
+    (width 250.0)
+    (clearance 250.0)
+    (clearance 125.0 (type smd_to_turn_gap))
+    (clearance 62.6 (type smd))
+    (clearance 500.0 (type "Motor_Power,Default"))
+    (clearance 250.0 (type Supply,Default))
+    (clearance 250.0 (type "board_edge"))
+  )
+  (padstack "Via[0-1]_600:300_um"
+    (shape
+      (circle F.Cu 600.0 0.0 0.0)
+    )
+    (shape
+      (circle B.Cu 600.0 0.0 0.0)
+    )
+    (attach off)
+  )
+  (padstack "Via[0-1]_1200:600_um"
+    (shape
+      (circle F.Cu 1200.0 0.0 0.0)
+    )
+    (shape
+      (circle B.Cu 1200.0 0.0 0.0)
+    )
+    (attach off)
+  )
+  (padstack "Via[0-1]_800:400_um"
+    (shape
+      (circle F.Cu 800.0 0.0 0.0)
+    )
+    (shape
+      (circle B.Cu 800.0 0.0 0.0)
+    )
+    (attach off)
+  )
+  (via 
+    "Via[0-1]_600:300_um" "Via[0-1]_600:300_um" default
+  )
+  (via 
+    "Via[0-1]_1200:600_um" "Via[0-1]_1200:600_um" default
+  )
+  (via 
+    "Via[0-1]_800:400_um" "Via[0-1]_800:400_um" default
+  )
+  (via 
+    "Via[0-1]_600:300_um-Motor_Power,Default" "Via[0-1]_600:300_um" "Motor_Power,Default"
+  )
+  (via 
+    "Via[0-1]_1200:600_um-Motor_Power,Default" "Via[0-1]_1200:600_um" "Motor_Power,Default"
+  )
+  (via 
+    "Via[0-1]_800:400_um-Motor_Power,Default" "Via[0-1]_800:400_um" "Motor_Power,Default"
+  )
+  (via 
+    "Via[0-1]_600:300_um-Supply,Default" "Via[0-1]_600:300_um" Supply,Default
+  )
+  (via 
+    "Via[0-1]_1200:600_um-Supply,Default" "Via[0-1]_1200:600_um" Supply,Default
+  )
+  (via 
+    "Via[0-1]_800:400_um-Supply,Default" "Via[0-1]_800:400_um" Supply,Default
+  )
+  (viaRule
+    default "Via[0-1]_600:300_um"
+  )
+  (viaRule
+    default "Via[0-1]_600:300_um"
+  )
+  (viaRule
+    "Motor_Power,Default" "Via[0-1]_1200:600_um-Motor_Power,Default"
+  )
+  (viaRule
+    Supply,Default "Via[0-1]_800:400_um-Supply,Default"
+  )
+  (class default
+    GND "Net-(U4-FILTER)" "Net-(U5-FILTER)" "Net-(U3-FILTER)" "Net-(J2-Pin_5)" "Net-(D4-K)" "Net-(D5-K)" "Net-(D6-K)"
+    "Net-(D1-K)" "Net-(D2-K)" "Net-(D3-K)" "Net-(J2-Pin_2)" "Net-(J2-Pin_4)" "Net-(J3-Pin_1)" "Net-(J3-Pin_2)" "Net-(Q1-G)"
+    "Net-(Q2-G)" "Net-(Q3-G)" "Net-(Q4-G)" "Net-(Q5-G)" "Net-(Q6-G)" "/CURRENT_A" "Net-(U3-VIOUT)" "Net-(U4-VIOUT)"
+    "/CURRENT_B" "Net-(U5-VIOUT)" "/CURRENT_C" "/DRIVER_EN" "Net-(U10-LO)" "Net-(U10-HO)" "Net-(U9-LO)" "Net-(U9-HO)"
+    "Net-(U8-LO)" "Net-(U8-HO)" "unconnected-(U7-PA4-Pad18)" "unconnected-(U7-PC11-Pad53)" "unconnected-(U7-PC6-Pad38)" "unconnected-(U7-PB14-Pad36)" "unconnected-(U7-PB4-Pad57)" "unconnected-(U7-PC7-Pad39)"
+    "unconnected-(U7-PB15-Pad37)" "unconnected-(U7-PB0-Pad24)" "unconnected-(U7-PC4-Pad22)" "unconnected-(U7-PA9-Pad43)" "unconnected-(U7-PB13-Pad35)" "unconnected-(U7-PA11-Pad45)" "unconnected-(U7-PB6-Pad59)" "unconnected-(U7-PC3-Pad11)"
+    "unconnected-(U7-PB2-Pad26)" "unconnected-(U7-PB12-Pad34)" "unconnected-(U7-PA8-Pad42)" "unconnected-(U7-PA5-Pad19)" "unconnected-(U7-PB8-Pad61)" "unconnected-(U7-PB5-Pad58)" "unconnected-(U7-PC5-Pad23)" "unconnected-(U7-PA15-Pad51)"
+    "unconnected-(U7-PF1-Pad6)" "unconnected-(U7-PB10-Pad30)" "unconnected-(U7-PA10-Pad44)" "unconnected-(U7-PC15-Pad4)" "/PWM_CH" "unconnected-(U7-PC9-Pad41)" "unconnected-(U7-PF0-Pad5)" "unconnected-(U7-PC12-Pad54)"
+    "unconnected-(U7-PB9-Pad62)" "unconnected-(U7-PD2-Pad55)" "unconnected-(U7-PA12-Pad46)" "unconnected-(U7-PB7-Pad60)" "/PWM_AH" "/PWM_BH" "unconnected-(U7-PB11-Pad33)" "unconnected-(U7-PC8-Pad40)"
+    "unconnected-(U7-PC10-Pad52)" "unconnected-(U7-PA7-Pad21)" "unconnected-(U7-PC13-Pad2)" "unconnected-(U7-PC14-Pad3)" "unconnected-(U7-PA6-Pad20)"
+    (clearance_class default)
+    (via_rule default)
+    (rule
+      (width 250.0)
+    )
+    (circuit 
+      (use_layer F.Cu B.Cu)
+    )
+  )
+  (class "Motor_Power,Default"
+    +24V "/PHASE_B" "/PHASE_A" "/PHASE_C" "/MOTOR_A" "/MOTOR_C" "/MOTOR_B"
+    (clearance_class "Motor_Power,Default")
+    (via_rule "Motor_Power,Default")
+    (rule
+      (width 2000.0)
+    )
+    (circuit 
+      (use_layer F.Cu B.Cu)
+    )
+  )
+  (class Supply,Default
+    +12V +5V +3.3V
+    (clearance_class Supply,Default)
+    (via_rule Supply,Default)
+    (rule
+      (width 500.0)
+    )
+    (circuit 
+      (use_layer F.Cu B.Cu)
+    )
+  )
+)
