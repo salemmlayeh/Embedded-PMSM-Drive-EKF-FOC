@@ -114,7 +114,7 @@ $$v_\alpha=v_d\cos\theta_e-v_q\sin\theta_e,\qquad v_\beta=v_d\sin\theta_e+v_q\co
 
 $$v_a=v_\alpha,\quad v_b=-v_\alpha/2+\sqrt3v_\beta/2,\quad v_c=-v_\alpha/2-\sqrt3v_\beta/2$$
 
-$$d_x=\operatorname{clip}(0.5+v_x/V_{dc},0,1)$$
+$$d_x=\min\left(1,\max\left(0,0.5+\frac{v_x}{V_{dc}}\right)\right)$$
 
 The simulation evaluates a 750 rpm command and a 0.15 N·m load step at 0.1 s.
 
